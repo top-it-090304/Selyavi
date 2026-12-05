@@ -22,6 +22,7 @@ var _ignored_body_rid: RID
 var _destroyed: bool = false
 var _has_ricocheted: bool = false
 var _is_explosive: bool = false
+var breaks_destructible_walls: bool = false
 var _explode_on_wall: bool = false # Флаг второй фазы Boss2
 
 var _bullet_sprite: Sprite2D
@@ -105,6 +106,8 @@ func _move(delta):
 			collider.take_damage(_damage)
 			_handle_impact(hit.position)
 		elif _is_wall(collider):
+			if breaks_destructible_walls and collider is IngameWall and collider.destroyable():
+				collider.destroy()
 			if _bounces_left > 0:
 				# ВО ВТОРОЙ ФАЗЕ взрываемся при КАЖДОМ соударении
 				if _is_explosive and _explode_on_wall:

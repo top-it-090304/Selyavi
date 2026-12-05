@@ -5,7 +5,11 @@ func _ready():
 		get_node("/root/AudioManager").play_menu()
 
 func _on_Play_Button_pressed():
-	_show_play_submenu()
+	# Winning mission 25 advances unlocked_levels to 26.
+	if int(get_node("/root/SaveManager").save_data.get("unlocked_levels", 1)) > 25:
+		_show_play_submenu()
+	else:
+		_go_to_missions()
 
 func _go_to_missions():
 	get_tree().change_scene_to_file("res://scenes/MenuScenes/LevelSelector.tscn")
