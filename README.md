@@ -22,7 +22,7 @@
 
 | Платформа | Скачать | Версия игры |
 | --- | --- | --- |
-| Android | [Release APK](https://github.com/top-it-090304/Selyavi/releases/download/Tanks_2026_v1.0.0/Tanks2026-1.0.2-release.apk) | Актуальная сборка 1.0.2 от 10.12.2026 |
+| Android | [Release APK](https://github.com/top-it-090304/Selyavi/releases/download/Tanks_2026_v1.0.0/Tanks2026-1.0.3-release.apk) | Актуальная сборка 1.0.3 от 10.12.2026 |
 | Aurora OS | [RPM (ARM32)](https://github.com/top-it-090304/Selyavi/releases/download/Tanks_2026_v1.0.0/org.godot.tanks-1.0.0-1.armv7hl.rpm) | **Старая версия игры** |
 
 RPM для Aurora OS содержит старую версию игры. Новая RPM-сборка не выпускалась.
