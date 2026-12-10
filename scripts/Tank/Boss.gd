@@ -21,6 +21,9 @@ func _prune_minion_list():
 func _ready():
 	_type_enemy = TypeEnemy.BOSS
 	super._ready()
+	if _is_endless_battle():
+		_patrol_speed += 60
+		_chase_speed += 60
 	
 	_setup_hp_bar()
 	
@@ -167,12 +170,24 @@ func _spawn_minion():
 
 func _spawn_independent_minion():
 	if not is_instance_valid(_player): return
-	_create_minion_instance()
+	_create_minion_instance(_is_endless_battle())
 
-func _create_minion_instance() -> Node:
-	var minion = _enemy_scene.instantiate()
+func _is_endless_battle() -> bool:
+	var controller = get_parent()
+	while controller:
+		if controller.has_method("_start_next_wave") and controller.has_method("_begin_wave_logic"):
+			return true
+		controller = controller.get_parent()
+	return false
+
+func _create_minion_instance(force_kamikaze: bool = false) -> Node:
 	var allowed_types = [TypeEnemy.LIGHT, TypeEnemy.MEDIUM, TypeEnemy.HEAVY]
-	minion._type_enemy = allowed_types[randi() % allowed_types.size()]
+	if _phase2_active and _is_endless_battle():
+		allowed_types.append(TypeEnemy.KAMIKAZE)
+	var chosen_type = TypeEnemy.KAMIKAZE if force_kamikaze else allowed_types[randi() % allowed_types.size()]
+	var scene = load("res://scenes/Tank/KamikazeEnemy.tscn") if chosen_type == TypeEnemy.KAMIKAZE else _enemy_scene
+	var minion = scene.instantiate()
+	minion._type_enemy = chosen_type
 	minion.global_position = _get_valid_spawn_position()
 	get_parent().add_child(minion)
 	if minion.has_method("_find_targets"): minion._find_targets()

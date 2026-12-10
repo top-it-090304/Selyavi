@@ -24,6 +24,9 @@ func _ready():
 	super._ready()
 	_patrol_speed = 150
 	_chase_speed = 130
+	if _is_endless_battle():
+		_patrol_speed += 30
+		_chase_speed += 30
 
 	_notice_range = 1000.0
 	_attack_range = 1000.0
@@ -184,6 +187,7 @@ func _fire_at_pos(pos: Vector2):
 
 func _spawn_boss_bullet(angle: float, bounces_val: int, explosive: bool):
 	var bullet = _ricochet_scene.instantiate()
+	bullet.breaks_destructible_walls = _is_endless_battle()
 	bullet.global_position = _bullet_position.global_position
 	bullet.global_rotation = angle
 	get_parent().add_child(bullet)
@@ -229,3 +233,11 @@ func _is_valid_spawn_pos(pos: Vector2) -> bool:
 		if is_instance_valid(e) and e != self and not e.is_queued_for_deletion():
 			if e.global_position.distance_squared_to(pos) < MINION_SEPARATION * MINION_SEPARATION: return false
 	return true
+
+func _is_endless_battle() -> bool:
+	var controller = get_parent()
+	while controller:
+		if controller.has_method("_start_next_wave") and controller.has_method("_begin_wave_logic"):
+			return true
+		controller = controller.get_parent()
+	return false

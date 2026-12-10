@@ -49,6 +49,13 @@ func _ready():
 
 	_patrol_speed = int(_patrol_speed * 1.1 + 15)
 	_chase_speed = int(_chase_speed * 1.1 + 20)
+	var controller = get_parent()
+	while controller:
+		if controller.has_method("_start_next_wave") and controller.has_method("_begin_wave_logic"):
+			_patrol_speed += 42
+			_chase_speed += 42
+			break
+		controller = controller.get_parent()
 	_notice_range = 1080.0
 	_attack_range = 430.0
 	_flame_range = 450.0
@@ -444,27 +451,21 @@ func _start_lattice_attack():
 func _spawn_lattice():
 	if not is_instance_valid(_player) or is_queued_for_deletion(): return
 
-	var p_pos = _player.global_position
-
-	# АДАПТИВНОСТЬ: Рассчитываем дистанцию спавна на основе вьюпорта
-	var view_size = get_viewport_rect().size
-	var zoom = 1.0
-	if get_viewport().get_camera_2d():
-		zoom = get_viewport().get_camera_2d().zoom.x
-
-	var spawn_dist = (max(view_size.x, view_size.y) / zoom) * 0.75
+	# Use the actual visible world rectangle: at map limits the player is off-centre.
+	var viewport_rect = get_viewport_rect()
+	var screen_to_world = get_viewport().get_canvas_transform().affine_inverse()
+	var visible_world = screen_to_world * viewport_rect
+	var margin = 160.0
 	var spacing = 240.0
-	var count = 12
-
-	# СВЕРХУ (Вниз)
-	for i in range(count):
-		var x = p_pos.x + (i - count/2.0) * spacing
-		_create_lattice_bullet(Vector2(x, p_pos.y - spawn_dist), Vector2.DOWN)
-
-	# СПРАВА (Влево)
-	for i in range(count):
-		var y = p_pos.y + (i - count/2.0) * spacing
-		_create_lattice_bullet(Vector2(p_pos.x + spawn_dist, y), Vector2.LEFT)
+	var count_x = maxi(12, int(ceil(visible_world.size.x / spacing)) + 2)
+	var count_y = maxi(12, int(ceil(visible_world.size.y / spacing)) + 2)
+	var center = visible_world.get_center()
+	for i in range(count_x):
+		var x = center.x + (i - (count_x - 1) / 2.0) * spacing
+		_create_lattice_bullet(Vector2(x, visible_world.position.y - margin), Vector2.DOWN)
+	for i in range(count_y):
+		var y = center.y + (i - (count_y - 1) / 2.0) * spacing
+		_create_lattice_bullet(Vector2(visible_world.end.x + margin, y), Vector2.LEFT)
 
 func _create_lattice_bullet(pos: Vector2, dir: Vector2):
 	var b = Area2D.new()

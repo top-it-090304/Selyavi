@@ -118,6 +118,11 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
+[node name="TopSpacer" type="Control" parent="CenterContainer/MainPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+
 [node name="Header" type="Label" parent="CenterContainer/MainPanel/VBoxContainer"]
 layout_mode = 2
 text = "ОБ ИГРЕ"
@@ -135,26 +140,33 @@ theme_override_constants/margin_bottom = 10
 [node name="Description" type="RichTextLabel" parent="CenterContainer/MainPanel/VBoxContainer/DescriptionContainer"]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.741176, 0.819608, 0.705882, 1)
+theme_override_constants/line_separation = 8
 theme_override_fonts/normal_font = ExtResource("2")
+theme_override_fonts/bold_font = ExtResource("2")
 theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
 text = "[center][color=#bdcfb4][font_size=40]TANKS 2026[/font_size][/color][/center]
 
-Готовы к танковому хаосу прямо в вашем кармане?
-[b]TANKS 2026[/b] — это динамичный мобильный экшен, где решает ваша реакция и мощь вашего орудия!
+Прорывайтесь через вражеские позиции, уничтожайте технику и штабы противника. Берегите свой штаб: он помогает ремонтировать танк и усиливает его в бою, но его потеря приведёт к поражению.
 
-[b]Особенности мобильной версии:[/b]
-🚀 [i]Быстрые сессии[/i] — сражайтесь в любое время и в любом месте.
-💰 [i]Прокачка и Магазин[/i] — собирайте монеты и улучшайте свой танк, чтобы стать непобедимым.
-🎮 [i]Touch-управление[/i] — максимально отзывчивый геймплей, оптимизированный под сенсорные экраны.
-🔋 [i]Оптимизация[/i] — плавная работа даже на бюджетных устройствах.
+[b]КАМПАНИЯ[/b]
+Проходите миссии на разных локациях. Используйте укрытия, подбирайте боеприпасы под противника и готовьтесь к встрече с боссом в каждой пятой миссии.
 
-[b]Управление:[/b]
-• [b]Левый стик[/b] — движение и маневрирование.
-• [b]Правая часть экрана[/b] — прицеливание и стрельба.
-• [b]Кнопка «Пауза»[/b] — выход в меню и настройки.
+[b]БЕСКОНЕЧНЫЙ РЕЖИМ[/b]
+Сдерживайте волны врагов, зарабатывайте монеты и старайтесь продержаться как можно дольше. С каждой волной противников становится больше, а каждую пятую волну появляется босс.
 
-Станьте лучшим танкистом 2026 года!"
+[b]ПОДГОТОВКА К БОЮ[/b]
+В магазине можно менять корпус и орудие, улучшать штаб и открывать новые снаряды. Возьмите в бой три вида боеприпасов и переключайте их в зависимости от ситуации.
+
+[b]УПРАВЛЕНИЕ[/b]
+Левый джойстик — движение. Правый — прицеливание и стрельба. Нажатие на значок снаряда — смена боеприпаса.
+
+[center][b]АВТОРЫ ИГРЫ (ищите в github)[/b]
+Максим (Max252t)   и   Рома (RomanShaburov)[/center]
+
+[b]P.s.[/b]
+Это было весело вдвоем создавать такую игру, учась на втором семестре. Постараемся еще радовать вас новыми играми!"
 
 [node name="Return_Button" type="Button" parent="CenterContainer/MainPanel/VBoxContainer"]
 custom_minimum_size = Vector2(300, 70)
